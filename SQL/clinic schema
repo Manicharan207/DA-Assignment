@@ -1,0 +1,114 @@
+
+-- TABLE: doctors
+
+CREATE TABLE doctors (
+    doctor_id       INT PRIMARY KEY,
+    doctor_name     VARCHAR(100) NOT NULL,
+    specialisation  VARCHAR(100),
+    fee             DECIMAL(10,2)
+);
+
+-- TABLE: patients
+
+CREATE TABLE patients (
+    patient_id      INT PRIMARY KEY,
+    patient_name    VARCHAR(100) NOT NULL,
+    age             INT,
+    gender          CHAR(1),
+    contact         VARCHAR(20)
+);
+
+-- TABLE: clinic_sales  (Revenue / Appointments)
+CREATE TABLE clinic_sales (
+    sale_id         INT PRIMARY KEY,
+    patient_id      INT,
+    doctor_id       INT,
+    sale_date       DATE NOT NULL,
+    sales_channel   VARCHAR(50),   -- e.g., 'Walk-In', 'Online', 'Insurance'
+    amount          DECIMAL(10,2),
+    FOREIGN KEY (patient_id) REFERENCES patients(patient_id),
+    FOREIGN KEY (doctor_id)  REFERENCES doctors(doctor_id)
+);
+
+
+-- TABLE: expenses
+
+CREATE TABLE expenses (
+    expense_id      INT PRIMARY KEY,
+    expense_date    DATE NOT NULL,
+    category        VARCHAR(100),
+    description     VARCHAR(200),
+    amount          DECIMAL(10,2)
+);
+
+-- SAMPLE DATA
+-
+
+INSERT INTO doctors (doctor_id, doctor_name, specialisation, fee) VALUES
+(1, 'Dr. Sharma',   'General Physician', 500.00),
+(2, 'Dr. Mehta',    'Cardiologist',      1500.00),
+(3, 'Dr. Rao',      'Orthopedic',        1200.00),
+(4, 'Dr. Singh',    'Dermatologist',     800.00),
+(5, 'Dr. Kapoor',   'Pediatrician',      700.00);
+
+INSERT INTO patients (patient_id, patient_name, age, gender, contact) VALUES
+(101, 'Ravi Kumar',    35, 'M', '9100001111'),
+(102, 'Priya Patel',   28, 'F', '9100002222'),
+(103, 'Suresh Nair',   50, 'M', '9100003333'),
+(104, 'Anjali Gupta',  42, 'F', '9100004444'),
+(105, 'Rahul Jain',    22, 'M', '9100005555'),
+(106, 'Sunita Verma',  60, 'F', '9100006666'),
+(107, 'Amit Tiwari',   38, 'M', '9100007777'),
+(108, 'Deepa Iyer',    31, 'F', '9100008888');
+
+INSERT INTO clinic_sales (sale_id, patient_id, doctor_id, sale_date, sales_channel, amount) VALUES
+-- January 2022
+(1,  101, 1, '2022-01-03', 'Walk-In',   500.00),
+(2,  102, 2, '2022-01-05', 'Online',   1500.00),
+(3,  103, 3, '2022-01-10', 'Insurance',1200.00),
+(4,  104, 4, '2022-01-15', 'Walk-In',   800.00),
+(5,  105, 1, '2022-01-20', 'Online',    500.00),
+(6,  106, 5, '2022-01-25', 'Walk-In',   700.00),
+-- February 2022
+(7,  107, 2, '2022-02-02', 'Insurance',1500.00),
+(8,  108, 3, '2022-02-08', 'Online',   1200.00),
+(9,  101, 4, '2022-02-12', 'Walk-In',   800.00),
+(10, 102, 1, '2022-02-18', 'Walk-In',   500.00),
+(11, 103, 5, '2022-02-22', 'Online',    700.00),
+(12, 104, 2, '2022-02-28', 'Insurance',1500.00),
+-- March 2022
+(13, 105, 3, '2022-03-03', 'Walk-In',  1200.00),
+(14, 106, 4, '2022-03-07', 'Online',    800.00),
+(15, 107, 1, '2022-03-12', 'Walk-In',   500.00),
+(16, 108, 2, '2022-03-18', 'Insurance',1500.00),
+(17, 101, 5, '2022-03-22', 'Online',    700.00),
+(18, 102, 3, '2022-03-28', 'Walk-In',  1200.00),
+-- April 2022
+(19, 103, 4, '2022-04-04', 'Insurance', 800.00),
+(20, 104, 1, '2022-04-10', 'Walk-In',   500.00),
+(21, 105, 2, '2022-04-15', 'Online',   1500.00),
+(22, 106, 3, '2022-04-20', 'Walk-In',  1200.00),
+(23, 107, 4, '2022-04-25', 'Insurance', 800.00),
+(24, 108, 5, '2022-04-30', 'Online',    700.00);
+
+INSERT INTO expenses (expense_id, expense_date, category, description, amount) VALUES
+-- January 2022
+(1,  '2022-01-01', 'Rent',       'Monthly clinic rent',       15000.00),
+(2,  '2022-01-05', 'Salaries',   'Staff salaries - Jan',      20000.00),
+(3,  '2022-01-10', 'Utilities',  'Electricity and water',      2000.00),
+(4,  '2022-01-15', 'Supplies',   'Medical consumables',        3000.00),
+-- February 2022
+(5,  '2022-02-01', 'Rent',       'Monthly clinic rent',       15000.00),
+(6,  '2022-02-05', 'Salaries',   'Staff salaries - Feb',      20000.00),
+(7,  '2022-02-10', 'Utilities',  'Electricity and water',      2200.00),
+(8,  '2022-02-18', 'Marketing',  'Digital ads Feb',            1500.00),
+-- March 2022
+(9,  '2022-03-01', 'Rent',       'Monthly clinic rent',       15000.00),
+(10, '2022-03-05', 'Salaries',   'Staff salaries - Mar',      20000.00),
+(11, '2022-03-12', 'Supplies',   'Medical consumables',        4000.00),
+(12, '2022-03-20', 'Utilities',  'Electricity and water',      2100.00),
+-- April 2022
+(13, '2022-04-01', 'Rent',       'Monthly clinic rent',       15000.00),
+(14, '2022-04-05', 'Salaries',   'Staff salaries - Apr',      20000.00),
+(15, '2022-04-12', 'Marketing',  'Digital ads Apr',            2000.00),
+(16, '2022-04-25', 'Utilities',  'Electricity and water',      2300.00);
