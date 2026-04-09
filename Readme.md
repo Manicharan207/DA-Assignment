@@ -95,10 +95,3 @@ Logic:
 Preserves original character order. Handles empty strings and all-duplicate strings.
 
 ---
-
-## Assumptions
-
-- SQL scripts target **MySQL 8+**. For PostgreSQL, replace `DATE_FORMAT(date, '%Y-%m')` with `TO_CHAR(date, 'YYYY-MM')`.
-- All monetary amounts are in **Indian Rupees (₹)**.
-- Sample data is illustrative; queries are generic enough to work on real datasets of the same schema.
-- Excel formulas treat timestamp strings (e.g., `"2024-01-15 09:10:00"`) stored as text; `LEFT(...,10)` extracts the date part and `MID(...,12,2)` extracts the hour.
